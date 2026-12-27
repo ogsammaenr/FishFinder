@@ -1,0 +1,104 @@
+# Forward-looking Docker Compose configuration (requires Docker Compose v2).
+# Examples:
+#   docker compose run --rm dev
+#   docker compose --profile gpu run --rm dev-gpu
+#   TARGET=cpu docker compose --profile jupyter up jupyter
+#   docker compose --profile mlflow up mlflow
+#   docker compose --profile tensorboard up tensorboard
+
+x-common: &common
+  build:
+    context: .
+    target: ${TARGET:-gpu}
+    args:
+      UID: ${UID:-1000}
+      GID: ${GID:-1000}
+  image: balik-tahmin:${TARGET:-gpu}
+  working_dir: /workspace
+  security_opt:
+    - no-new-privileges:true
+  shm_size: ${SHM_SIZE:-2g}
+  mem_limit: ${MEMORY_LIMIT:-10g}
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - .:/workspace
+    - agy-state:/home/dev/.gemini
+    # Optional external data directory mount (uncomment or pass via override):
+    # - ${DATA_DIR}:/data
+
+services:
+  dev:
+    <<: *common
+    stdin_open: true
+    tty: true
+    command: ["bash"]
+
+  dev-gpu:
+    <<: *common
+    profiles: ["gpu"]
+    build:
+      context: .
+      target: gpu
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: balik-tahmin:gpu
+    stdin_open: true
+    tty: true
+    command: ["bash"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  jupyter:
+    <<: *common
+    profiles: ["jupyter"]
+    ports:
+      - "127.0.0.1:${JUPYTER_PORT:-8888}:8888"
+    command:
+      - jupyter
+      - lab
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --IdentityProvider.token=${JUPYTER_TOKEN:-balik-tahmin}
+      - --ServerApp.root_dir=/workspace
+
+  mlflow:
+    <<: *common
+    profiles: ["mlflow"]
+    ports:
+      - "127.0.0.1:${MLFLOW_PORT:-5000}:5000"
+    command:
+      - mlflow
+      - ui
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - file:///workspace/mlruns
+
+  tensorboard:
+    <<: *common
+    profiles: ["tensorboard"]
+    ports:
+      - "127.0.0.1:${TENSORBOARD_PORT:-6006}:6006"
+    command:
+      - tensorboard
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "6006"
+      - --logdir
+      - /workspace/runs
+
+volumes:
+  agy-state:
+    name: balik-tahmin-agy

@@ -1,0 +1,55 @@
+# Version control & environment secrets
+.git
+.gitignore
+.env
+.env.*
+
+# Project data, models, notebooks, and experiment outputs
+data/
+models/
+mlruns/
+runs/
+outputs/
+logs/
+notebooks/
+
+# Large scientific / geospatial / ML binary artifacts
+*.nc
+*.nc4
+*.h5
+*.hdf5
+*.zarr
+*.parquet
+*.feather
+*.csv
+*.tsv
+*.tif
+*.tiff
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.geojson
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.pkl
+*.pickle
+*.joblib
+*.db
+*.sqlite
+*.duckdb
+
+# Python & tooling caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store

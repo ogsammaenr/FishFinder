@@ -1,0 +1,59 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local data, trained models, and experiment tracking runs (anchored to repo root
+# so Python packages like src/balik_tahmin/data/ and src/balik_tahmin/models/ stay tracked)
+/data/
+/models/
+/mlruns/
+/runs/
+/outputs/
+/logs/
+
+# Large scientific / geospatial / ML files
+*.nc
+*.nc4
+*.h5
+*.hdf5
+*.zarr/
+*.parquet
+*.feather
+*.tif
+*.tiff
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.pkl
+*.pickle
+*.joblib
+*.duckdb
+*.sqlite
+*.db
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

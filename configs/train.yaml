@@ -1,0 +1,36 @@
+# Training, validation, and experiment tracking configuration
+
+experiment:
+  name: "mirmir-sdm-v1"
+  mlflow_tracking_uri: "file:///workspace/mlruns"
+  random_seed: 42
+
+pseudo_absence:
+  strategy: "target_group_hybrid"
+  ratio: 3.0
+  min_distance_km: 2.0
+
+validation:
+  strategy: "spatial_block_cv"
+  n_splits: 5
+  block_h3_resolution: 4
+  temporal_holdout_year: 2023
+
+models:
+  candidates:
+    - lightgbm
+    - xgboost
+    - catboost
+  lightgbm:
+    n_estimators: 500
+    learning_rate: 0.03
+    num_leaves: 31
+    subsample: 0.8
+    colsample_bytree: 0.8
+  optuna:
+    enabled: false
+    n_trials: 40
+
+inference:
+  top_k_hotspots: 50
+  min_suitability_threshold: 0.5

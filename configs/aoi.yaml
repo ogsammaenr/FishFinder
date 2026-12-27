@@ -1,0 +1,50 @@
+# Area of Interest (AOI) and regional bounding boxes (WGS84 / EPSG:4326)
+# Format: min_lon, max_lon, min_lat, max_lat
+
+regions:
+  # Primary training region: Mediterranean & Aegean Seas
+  mediterranean:
+    description: "Akdeniz ve Ege Denizi (Cebelitarik'tan Dogu Akdeniz'e)"
+    min_lon: -6.0
+    max_lon: 37.0
+    min_lat: 30.0
+    max_lat: 46.0
+
+  # Requested comparison region: Eastern Pacific coast (North/Central/South America)
+  eastern_pacific:
+    description: "Dogu Pasifik kiyilari (Kuzey, Orta ve Guney Amerika)"
+    min_lon: -140.0
+    max_lon: -70.0
+    min_lat: -56.0
+    max_lat: 60.0
+
+  # Native Atlantic range of Lithognathus mormyrus (Bay of Biscay to South Africa)
+  eastern_atlantic:
+    description: "Dogu Atlantik kiyilari (Biskay Korfezi - Bati/Guney Afrika, Kanarya/Yesil Burun)"
+    min_lon: -26.0
+    max_lon: 20.0
+    min_lat: -36.0
+    max_lat: 50.0
+
+  # Target prediction / inference region: Turkish Aegean & Mediterranean coasts
+  aegean_med_tr:
+    description: "Tahmin hedef alani: Turkiye Ege ve Akdeniz kiyilari"
+    min_lon: 25.0
+    max_lon: 36.5
+    min_lat: 35.0
+    max_lat: 41.0
+
+# Default regions fetched by `fetch-occurrences`
+default_fetch_regions:
+  - mediterranean
+  - eastern_pacific
+  - eastern_atlantic
+
+# Target region used for grid prediction & hotspot ranking
+prediction_region: aegean_med_tr
+
+# Ecological habitat constraints for Lithognathus mormyrus (mirmir)
+habitat:
+  min_depth_m: 0.0
+  max_depth_m: 150.0
+  h3_resolution: 7

@@ -1,0 +1,37 @@
+{
+  "session-context-loader": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/session_start.py",
+        "timeout": 10
+      }
+    ]
+  },
+  "git-safety-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/pre_tool_git_guard.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "docs-sync-guard": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/stop_docs_guard.py",
+        "timeout": 15
+      }
+    ]
+  }
+}
